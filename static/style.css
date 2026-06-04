@@ -1,0 +1,22 @@
+:root{
+  --bg:#f7fafc; --card:#ffffff; --accent:#4f46e5; --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:var(--bg); margin:0; color:#111827}
+.container{max-width:720px;margin:28px auto;padding:20px}
+header h1{margin:0 0 6px;font-size:1.6rem}
+.subtitle{margin:0 0 18px;color:var(--muted)}
+.form{display:flex;gap:8px;margin-bottom:16px}
+.input{flex:1;padding:12px 14px;border:1px solid #e5e7eb;border-radius:8px;font-size:1rem}
+.btn{background:var(--accent);color:#fff;border:none;padding:12px 16px;border-radius:8px;cursor:pointer}
+.btn:hover{opacity:0.95}
+.card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06);margin-bottom:12px}
+.label{color:var(--accent)}
+.info{color:var(--muted);font-size:0.95rem}
+footer{margin-top:20px;color:var(--muted);font-size:0.9rem;text-align:center}
+.message{color:#b91c1c;background:#fff1f2;padding:10px;border-radius:8px;margin-bottom:12px}
+
+@media (max-width:480px){
+  .form{flex-direction:column}
+  .btn{width:100%}
+}

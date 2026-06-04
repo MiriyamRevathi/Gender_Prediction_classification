@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gender Prediction from Name</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Gender Prediction from Name</h1>
+        <p class="subtitle">Enter a name and the model will predict Male or Female.</p>
+      </header>
+
+      <main>
+        <form action="/predict" method="post" class="form">
+          <input name="name" class="input" placeholder="Type a name, e.g. 'Alex'"
+                 value="{{ input_value if input_value is defined else '' }}" />
+          <button class="btn" type="submit">Predict</button>
+        </form>
+
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+
+        {% if result %}
+        <div class="card">
+          <h2>Prediction: <span class="label">{{ result }}</span></h2>
+          {% if confidence is not none %}
+            <p>Confidence: {{ (confidence*100)|round(2) }}%</p>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="info">
+          {% if accuracy %}
+            <p>Model: <strong>{{ model_name }}</strong> — Accuracy: <strong>{{ (accuracy*100)|round(2) }}%</strong></p>
+          {% else %}
+            <p>Model not trained yet. Run <code>python train_model.py</code>.</p>
+          {% endif %}
+        </div>
+      </main>
+
+      <footer>
+        <p>Gender Prediction from Name · Simple ML demo · Built with Flask & Scikit-learn</p>
+      </footer>
+    </div>
+  </body>
+</html>
